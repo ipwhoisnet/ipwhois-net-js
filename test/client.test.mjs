@@ -33,11 +33,13 @@ test("key, paths and batch body", async () => {
   await c.ip("8.8.8.8", { fields: ["location", "network"] });
   await c.blacklistBatch(["1.1.1.1", "8.8.8.8"]);
   await c.mac("00:1A:2B:3C:4D:5E");
+  await c.asn("AS15169");
   assert.equal(seen[0].url, "https://ipwhois.net/api/v1/ip/8.8.8.8?fields=location%2Cnetwork");
   assert.equal(seen[0].init.headers["X-API-Key"], "k123");
   assert.equal(seen[1].init.method, "POST");
   assert.deepEqual(JSON.parse(seen[1].init.body), { ips: ["1.1.1.1", "8.8.8.8"] });
   assert.equal(seen[2].url, "https://ipwhois.net/api/v1/mac/00%3A1A%3A2B%3A3C%3A4D%3A5E");
+  assert.equal(seen[3].url, "https://ipwhois.net/api/v1/asn/15169");
 });
 
 test("API errors become IPWhoisError", async () => {
@@ -51,5 +53,5 @@ test("CommonJS build loads", () => {
   const require = createRequire(import.meta.url);
   const cjs = require("../dist/cjs/index.cjs");
   assert.equal(typeof cjs.IPWhois, "function");
-  assert.equal(cjs.VERSION, "1.0.0");
+  assert.equal(cjs.VERSION, "1.1.0");
 });

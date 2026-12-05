@@ -1,6 +1,6 @@
 {
   "name": "ipwhois-net",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Official client for the IPWHOIS.net API: IP geolocation, network and ASN, domain lookup, MAC vendor and blacklist status.",
   "keywords": ["ip", "ip lookup", "geolocation", "whois", "asn", "blacklist", "mac address", "ipwhois"],
   "homepage": "https://ipwhois.net/api",

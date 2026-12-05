@@ -35,6 +35,9 @@ console.log(bl.listed);
 
 const mac = await ipw.mac("00:1A:2B:3C:4D:5E");
 console.log(mac.vendor?.company);
+
+const as = await ipw.asn("AS15169");
+console.log(as.name, as.ipv4?.ranges);
 ```
 
 CommonJS works too: `const { IPWhois } = require("ipwhois-net");`
@@ -51,6 +54,7 @@ CommonJS works too: `const { IPWhois } = require("ipwhois-net");`
 | `blacklistBatch(ips)` | paid plan | many addresses in one call |
 | `mac(mac)` | yes | vendor, block and device type of a MAC address or OUI |
 | `macSearch(vendor)` | paid plan | OUI blocks registered to a vendor |
+| `asn(asn)` | yes | who runs an AS number, its countries and how many IPv4 and IPv6 ranges it holds |
 | `usage()` | yes | plan and quota of your key, not counted |
 
 Options: `new IPWhois({ apiKey, timeout, fetch, userAgent })`. `timeout` is in milliseconds, default 10000.

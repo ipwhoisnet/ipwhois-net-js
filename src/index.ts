@@ -1,4 +1,5 @@
 import type {
+  AsnResult,
   BatchResult,
   BlacklistResult,
   ClientOptions,
@@ -11,7 +12,7 @@ import type {
 
 export type * from "./types.js";
 
-export const VERSION = "1.0.0";
+export const VERSION = "1.1.0";
 const API = "https://ipwhois.net/api/v1";
 const LOOKUP = "https://ipwhois.net/api/ext/v1/lookup.php";
 
@@ -94,6 +95,12 @@ export class IPWhois {
   /** OUI blocks registered to a vendor name (paid plans). */
   async macSearch(vendor: string): Promise<{ success: boolean; [key: string]: unknown }> {
     return this.request(API + "/mac/search?vendor=" + encodeURIComponent(vendor.trim()), { key: true });
+  }
+
+  /** Who runs an autonomous system, where, and how much address space it holds. Needs a key; counts as one IP lookup. */
+  async asn(asn: string | number): Promise<AsnResult> {
+    const n = String(asn).trim().replace(/^AS/i, "");
+    return this.request(API + "/asn/" + encodeURIComponent(n), { key: true });
   }
 
   /** Plan, rate limit and quota of your key. Does not count against the quota. */

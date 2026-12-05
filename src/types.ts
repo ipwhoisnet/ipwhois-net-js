@@ -147,3 +147,26 @@ export interface ClientOptions {
   /** Added to the User-Agent header, for example "my-app/2.1". */
   userAgent?: string;
 }
+
+export interface AsnResult {
+  success: boolean;
+  asn: number;
+  found: boolean;
+  name?: string;
+  organization?: string | null;
+  domain?: string | null;
+  country?: string | null;
+  country_code?: string | null;
+  connection_type?: string | null;
+  ipv4?: { ranges: number; addresses: number };
+  ipv6?: { ranges: number };
+  countries?: { country_code: string; country: string; ipv4_ranges: number; ipv6_ranges: number }[];
+  report_url?: string;
+  /** Paid plans. */
+  holding?: string | null;
+  /** Paid plans. */
+  holding_domain?: string | null;
+  /** Paid plans: first 50 IPv4 ranges by address. */
+  ipv4_ranges?: { start: string; end: string; size: number; country_code: string | null; city: string | null }[];
+  meta?: Meta;
+}
