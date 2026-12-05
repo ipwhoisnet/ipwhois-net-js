@@ -1,0 +1,32 @@
+{
+  "name": "ipwhois-net",
+  "version": "1.0.0",
+  "description": "Official client for the IPWHOIS.net API: IP geolocation, network and ASN, domain lookup, MAC vendor and blacklist status.",
+  "keywords": ["ip", "ip lookup", "geolocation", "whois", "asn", "blacklist", "mac address", "ipwhois"],
+  "homepage": "https://ipwhois.net/api",
+  "bugs": { "email": "info@ipwhois.net" },
+  "license": "MIT",
+  "author": "IPWHOIS.net <info@ipwhois.net>",
+  "type": "module",
+  "main": "./dist/cjs/index.cjs",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "import": { "types": "./dist/esm/index.d.ts", "default": "./dist/esm/index.js" },
+      "require": { "types": "./dist/cjs/index.d.cts", "default": "./dist/cjs/index.cjs" }
+    }
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "engines": { "node": ">=18" },
+  "sideEffects": false,
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.json && tsc -p tsconfig.cjs.json && node scripts/cjs.mjs",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "prepublishOnly": "npm test"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.2",
+    "@types/node": "^22.13.10"
+  }
+}
